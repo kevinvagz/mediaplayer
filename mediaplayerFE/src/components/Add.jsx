@@ -4,9 +4,41 @@ import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
 
 function Add() {
+
+
     const [show, setShow] = useState(false);
-    const handleClose = () => setShow(false);
+
+    const [videoDetails, setVideoDetails] = useState({
+        caption: '',
+        thumbnailUrl: '',
+        embededLink: ''
+    })
+
+    const handleClose = () => {
+
+        setShow(false);
+        setVideoDetails({
+            caption: '',
+            thumbnailUrl: '',
+            embededLink: ''
+        })
+    }
+
     const handleShow = () => setShow(true);
+
+    // Link Filtering
+    const setEmbebedLink = (data) => {
+
+        const link = `https://www.youtube.com/embed/${data.slice(-11)}`
+        console.log(link)
+        setVideoDetails({ ...videoDetails, embededLink: link })
+    }
+
+    const handleUpload = async () => {
+
+        await uploadVideo (videoDetails),
+        console.log('Video Details:', videoDetails)
+    };
 
 
     return (
@@ -27,31 +59,51 @@ function Add() {
                 <Modal.Header closeButton>
                     <Modal.Title><i className="fa-solid fa-film text-warning me-3"></i>UPLOAD VIDEO</Modal.Title>
                 </Modal.Header>
-              
+
                 <Modal.Body>
 
                     <Form className='border border-secondary p-3 rounded' >
 
                         <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                            <Form.Control type="email" placeholder="VIDEO TITLE" />
+                            <Form.Control type="email" placeholder="VIDEO TITLE"
+                                onChange={(e) => setVideoDetails({ ...videoDetails, caption: e.target.value })}
+                            />
+
                         </Form.Group>
-                       
+
                         <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                            <Form.Control type="email" placeholder="VIDEO THUMBNAIL" />
+                            <Form.Control type="email" placeholder="VIDEO THUMBNAIL"
+                                onChange={(e) => setVideoDetails({ ...videoDetails, thumbnailUrl: e.target.value })}
+                            />
+
                         </Form.Group>
-                      
+
                         <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                            <Form.Control type="email" placeholder="VIDEO LINK" />
+                            <Form.Control type="email" placeholder="VIDEO LINK"
+
+                                onChange={(e) => {
+                                    setEmbebedLink(e.target.value)
+                                }}
+                            />
+
                         </Form.Group>
 
                     </Form>
+
                 </Modal.Body>
 
                 <Modal.Footer>
+
                     <Button variant="secondary" onClick={handleClose}>
-                        Canel
+                        Cancel
                     </Button>
-                    <Button variant="primary">Upload to Playlist</Button>
+
+                    <Button variant="primary" onClick={handleUpload}
+                        disabled={videoDetails.caption === '' || videoDetails.thumbnailUrl === '' || videoDetails.embededLink === ''}
+                    >
+                        Upload to Playlist
+                    </Button>
+
                 </Modal.Footer>
             </Modal>
         </>
