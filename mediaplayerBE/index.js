@@ -10,10 +10,13 @@ const router = jsonServer.router('db.json')
 // create a middle ware used to convert JSON data to JS object
 const middleware = jsonServer.defaults();
 
+
+
 // add middleware and router to mediaPlayerServer
 
-mediaPlayerServer.use(middleware);
 mediaPlayerServer.use(router)
+mediaPlayerServer.use(middleware);
+
 
 const PORT = 5000;
 

@@ -4,15 +4,28 @@ import VideoCard from './VideoCard'
 
 function View() {
 
+  const [allVideos, setAllVideos] = useState([])
+  
+  const getVideos = async () => {
+    const resp = await getAllVideos();
+    const { data } = resp;
+    setAllVideos(data)
+  }
+  useEffect(() => {
+    getVideos()
+  }, [])
 
   return (
     <>
       <Row>
-        <Col sm={12} md={6} lg={4} xl={3}>
-        
-          <VideoCard />
+        {
+          allVideos?.map((item => (
+            <Col sm={12} md={6} lg={4} xl={3}>
+              <VideoCard />
+            </Col>
+          )))
+        }
 
-        </Col>
       </Row>
     </>
   )

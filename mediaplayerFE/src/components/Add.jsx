@@ -1,7 +1,10 @@
+import { uploadVideo } from "../services/allApi";
 import { useState } from 'react';
+//
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
+
 
 function Add() {
 
@@ -36,8 +39,9 @@ function Add() {
 
     const handleUpload = async () => {
 
-        await uploadVideo (videoDetails),
+        const result = await uploadVideo (videoDetails);
         console.log('Video Details:', videoDetails)
+        console.log('Upload Result:', result)
     };
 
 

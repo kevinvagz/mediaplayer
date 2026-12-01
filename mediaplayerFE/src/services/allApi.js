@@ -1,18 +1,39 @@
-import { serverurl } from "./serverUrl";
+import { serverUrl } from "./serverUrl";
 import { commonApi } from "./commonApi";
 
 // api call for upload video
 
 export const uploadVideo = async(reqBody)=>{
-    return await commonApi('POST',`${serverurl}/videos`, reqBody)
+
+    return await commonApi('POST',`${serverUrl}/videos`, reqBody) 
+          //Arguments : httpMethod (post), url (${serverUrl}/videos), reqBody
     
 }
 
-// reqBody
+// Each Fn here accepts user Input as incoming Argument & slap 
+// Request method along with target db address & Pass on to commmonApi as argument
+
+// commonApi.jsx - slaps labels on incoming Arguments & pass to axios Api call in commonApi.js file and returns the response to the uploadVideo function in allApi.js file and then returns the response to the Add.jsx file.
+//   let reqConfig = {
+//       method:'POST' ,
+//       url: `${serverUrl}/videos`,
+//       data: reqBody,
+//       headers: {
+//           "Content-Type": "application/json"
+//           }
+
+// reqBody  -
 // {
 //     caption:'heeriye',
 //     thumbnailUrl:"nmbmnbm",
 //     embededLink:'http://vnbnmnv'
 // }
-// url
+
+// url -
 //http://localhost:4000/videos
+
+
+
+
+
+
