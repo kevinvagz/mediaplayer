@@ -21,7 +21,7 @@ function View() {
         {
           allVideos?.map((item => (
             <Col sm={12} md={6} lg={4} xl={3}>
-              <VideoCard />
+              <VideoCard displayVideo={item} />
             </Col>
           )))
         }

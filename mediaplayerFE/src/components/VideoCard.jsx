@@ -2,11 +2,11 @@
 import Card from 'react-bootstrap/Card';
 import Button from 'react-bootstrap/Button';
 
-function VideoCard() {
+function VideoCard({ displayVideo }) {
     return (
         <>
             <Card style={{ width: '17rem' }} bg="white" text="dark" >
-                <Card.Img variant="top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcnk_H7v6-HSUmURcKQgrmVbuvLcIAl8GmUcWiuuiSNeY1AtAwGcSYD8zF&s=10" />
+                <Card.Img variant="top" src={displayVideo.thumbnailUrl} />
                 <Card.Body>
                     <div className='d-flex justify-content-between'>
                         <Card.Title>Let it be</Card.Title>
