@@ -7,7 +7,12 @@ export const uploadVideo = async(reqBody)=>{
 
     return await commonApi('POST',`${serverUrl}/videos`, reqBody) 
           //Arguments : httpMethod (post), url (${serverUrl}/videos), reqBody
-    
+}
+
+export const getAllVideos = async()=>{
+
+    return await commonApi('GET',`${serverUrl}/videos`, "") 
+          //Arguments : httpMethod (get), url (${serverUrl}/videos)
 }
 
 // Each Fn here accepts user Input as incoming Argument & slap 

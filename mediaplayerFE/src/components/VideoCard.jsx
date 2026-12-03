@@ -9,7 +9,7 @@ function VideoCard({ displayVideo }) {
                 <Card.Img variant="top" src={displayVideo.thumbnailUrl} />
                 <Card.Body>
                     <div className='d-flex justify-content-between'>
-                        <Card.Title>Let it be</Card.Title>
+                        <Card.Title>{displayVideo.caption}</Card.Title>
                         <Button variant="danger"><i className="fa-solid fa-trash"></i></Button>
                     </div>
 

@@ -13,9 +13,8 @@ const middleware = jsonServer.defaults();
 
 
 // add middleware and router to mediaPlayerServer
-
-mediaPlayerServer.use(router)
 mediaPlayerServer.use(middleware);
+mediaPlayerServer.use(router)
 
 
 const PORT = 5000;
