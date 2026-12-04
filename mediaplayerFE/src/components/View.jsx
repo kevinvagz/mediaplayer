@@ -14,17 +14,19 @@ function View() {
     const { data } = resp;
     setAllVideos(data)
   }
+
   useEffect(() => {
     getVideos()
   }, [])
 
+
   return (
     <>
-      <Row>
+      <Row className="g-4">
         {
           allVideos?.map((item => (
             <Col sm={12} md={6} lg={4} xl={3}>
-              <VideoCard displayVideo={item} />
+              <VideoCard displayVideo= {item} />
             </Col>
           )))
         }

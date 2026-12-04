@@ -1,6 +1,8 @@
 import { uploadVideo } from "../services/allApi";
+import { commonApi } from "../services/commonApi";
 import { useState } from 'react';
 //
+import { ToastContainer, toast } from 'react-toastify';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
@@ -38,18 +40,32 @@ function Add() {
     }
 
     const handleUpload = async () => {
+        const result = await uploadVideo(videoDetails);
 
-        const result = await uploadVideo (videoDetails);
         console.log('Video Details:', videoDetails)
         console.log('Upload Result:', result)
+
+        if (result.status === 201) {
+            toast.success("Successfully Uploaded")
+            handleClose();
+        }
+        else {
+            toast.error("Something went wrong")
+        }
     };
 
 
     return (
         <>
             <div className='d-flex align-items-center'>
-                <h5 className='textStyle'>UPLOAD NEW VIDEO</h5>
-                <button className='btn' onClick={handleShow} ><i className="fa-solid fa-cloud-arrow-up textStyle fs-5"></i></button>
+
+                <button className='btn' onClick={handleShow}
+
+                    style={{ backgroundColor: '#a4a4c2a8', border: 'none' }} >
+                    <h5 className='textStyle'>UPLOAD NEW VIDEO</h5>
+                    <i className="fa-solid fa-cloud-arrow-up textStyle fs-5"></i>
+                </button>
+           
             </div>
 
             <Modal
@@ -110,6 +126,7 @@ function Add() {
 
                 </Modal.Footer>
             </Modal>
+
         </>
     )
 }

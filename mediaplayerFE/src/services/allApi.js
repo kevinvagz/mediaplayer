@@ -15,6 +15,12 @@ export const getAllVideos = async()=>{
           //Arguments : httpMethod (get), url (${serverUrl}/videos)
 }
 
+export const deleteVideo = async(id)=>{
+
+    return await commonApi('DELETE',`${serverUrl}/videos/${id}`, {}) 
+          //Arguments : httpMethod (delete), url (${serverUrl}/videos/${id})
+}
+
 // Each Fn here accepts user Input as incoming Argument & slap 
 // Request method along with target db address & Pass on to commmonApi as argument
 

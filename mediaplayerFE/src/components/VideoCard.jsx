@@ -1,22 +1,84 @@
 
-import Card from 'react-bootstrap/Card';
+import { deleteVideo } from "../services/allApi";
+import { useState } from 'react';
+//
+import { toast } from 'react-toastify';
 import Button from 'react-bootstrap/Button';
+import Modal from 'react-bootstrap/Modal';
+import Card from 'react-bootstrap/Card';
+
 
 function VideoCard({ displayVideo }) {
+
+    const [show, setShow] = useState(false);
+
+    const handleClose = () => setShow(false);
+    const handleShow = () => setShow(true);
+
+    const removeVideo = async (id) => {
+        const response = await deleteVideo(id);
+
+        if (response.status === 200) {
+            toast.success(`${displayVideo.caption} Deleted `)
+
+        }
+
+        console.log('Delete Result:', response)
+    }
+
     return (
         <>
-            <Card style={{ width: '17rem' }} bg="white" text="dark" >
-                <Card.Img variant="top" src={displayVideo.thumbnailUrl} />
-                <Card.Body>
-                    <div className='d-flex justify-content-between'>
-                        <Card.Title>{displayVideo.caption}</Card.Title>
-                        <Button variant="danger"><i className="fa-solid fa-trash"></i></Button>
-                    </div>
+            <Card
+                className="mb-3 shadow-sm p-1 h-90 "  // 
+                 bg="white" text="dark"> 
+               
+                <Card.Img variant="top" src={displayVideo.thumbnailUrl}
+                    className="rounded"  //
+                    style={{ height: '240px', objectFit: 'cover', cursor: 'pointer' }}  //
 
+                    onClick={handleShow}
+                />
+
+                <Card.Body className="px-1 pt-3 pb-0" >
+                    <div className='d-flex justify-content-between align-items-center'>
+                        <Card.Title> {displayVideo.caption.slice(0, 20)} </Card.Title>
+
+                        <Button variant="danger"
+                            onClick={() => removeVideo(displayVideo.id)}
+                        >
+                            <i className="fa-solid fa-trash"></i>
+                        </Button>
+                    </div>
                 </Card.Body>
+
             </Card>
+
+            <Modal
+
+                show={show}
+                onHide={handleClose}
+                backdrop="static"
+                keyboard={false}
+            >
+                <Modal.Header closeButton>
+                    <Modal.Title> {displayVideo.caption} </Modal.Title>
+                </Modal.Header>
+
+                <Modal.Body>
+                    <iframe src={displayVideo.embededLink} width="100%" height="400px" />
+                </Modal.Body>
+
+                <Modal.Footer>
+                    <Button variant="secondary" onClick={handleClose}>
+                        Close
+                    </Button>
+
+                </Modal.Footer>
+
+            </Modal>
         </>
     )
 }
 
 export default VideoCard
+
