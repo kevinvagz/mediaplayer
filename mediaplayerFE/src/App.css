@@ -1,0 +1,25 @@
+.btn-watch-history {
+  color: #ffffff;
+  border: 2.2px solid #a4a4c266;
+  background-color: transparent;
+}
+
+.btn-watch-history:hover {
+  color: #f3cdcd;
+  background-color: #a4a4c233;
+  border-color: #f3cdcdd0;
+}
+
+.btn.btn-upload {
+  background-color: #a4a4c214; /* Very faint tint at rest */
+  border: 2px solid #a4a4c266;  /* Subtle outline */
+  color: #ffffff;
+  transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease;
+}
+
+.btn.btn-upload:hover,
+.btn.btn-upload:active {
+  background-color: #a4a4c2a8; /* Your original grey fill on hover */
+  border-color: #a4a4c2;
+  color: #ffffff;
+}

@@ -7,18 +7,39 @@ import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import Card from 'react-bootstrap/Card';
 
-
-function VideoCard({ displayVideo }) {
+// displayVideo ('item' from view.jsx)= {caption, thumbnailUrl, embededLink, id}
+function VideoCard({ displayVideo, setDeleteVideoStatus }) {
 
     const [show, setShow] = useState(false);
 
     const handleClose = () => setShow(false);
-    const handleShow = () => setShow(true);
+
+    const handleShow = () => {
+        setShow(true);
+        const { caption, embededLink } = displayVideo;
+        const today = new Date();
+        console.log(today)
+        const year = today.getFullYear();
+        const month = today.getMonth() + 1  ; // month is zero-based, so add 1 to get the correct month number
+        const day = today.getDate();
+        console.log(year, month, day)
+        const hour = today.getHours();
+        const minuntes = String(today.getMinutes()).padStart(2, '0')
+        const timeValue = day + '-' + month + "-" + year + " " + hour + ":" + minuntes
+        console.log(timeValue)
+        const history = {
+            caption: caption,
+            embededLink: embededLink,
+            timeStamp: timeValue
+        }
+    };
+
 
     const removeVideo = async (id) => {
         const response = await deleteVideo(id);
 
         if (response.status === 200) {
+            setDeleteVideoStatus(response)
             toast.success(`${displayVideo.caption} Deleted `)
 
         }
@@ -30,8 +51,8 @@ function VideoCard({ displayVideo }) {
         <>
             <Card
                 className="mb-3 shadow-sm p-1 h-90 "  // 
-                 bg="white" text="dark"> 
-               
+                bg="white" text="dark">
+
                 <Card.Img variant="top" src={displayVideo.thumbnailUrl}
                     className="rounded"  //
                     style={{ height: '240px', objectFit: 'cover', cursor: 'pointer' }}  //
@@ -55,7 +76,7 @@ function VideoCard({ displayVideo }) {
 
             <Modal
 
-                show={show}
+                show={show}            // True = Modal Open, False = Modal Close
                 onHide={handleClose}
                 backdrop="static"
                 keyboard={false}

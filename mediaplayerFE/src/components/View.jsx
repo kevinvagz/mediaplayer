@@ -5,7 +5,9 @@ import { getAllVideos } from '../services/allApi'
 import { Col, Row } from 'react-bootstrap'
 import VideoCard from './VideoCard'
 
-function View() {
+function View({ uploadVideoStatus }) {
+
+  const [deleteVideoStatus, setDeleteVideoStatus] = useState({})
 
   const [allVideos, setAllVideos] = useState([])
   
@@ -15,18 +17,19 @@ function View() {
     setAllVideos(data)
   }
 
-  useEffect(() => {
-    getVideos()
-  }, [])
+  useEffect (() => { getVideos() }
+  , [uploadVideoStatus , deleteVideoStatus])
 
 
   return (
     <>
-      <Row className="g-4">
+      <Row className='g-4' >
         {
           allVideos?.map((item => (
             <Col sm={12} md={6} lg={4} xl={3}>
-              <VideoCard displayVideo= {item} />
+              <VideoCard displayVideo= {item}
+                setDeleteVideoStatus= {setDeleteVideoStatus}
+              />
             </Col>
           )))
         }

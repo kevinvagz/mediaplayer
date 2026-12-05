@@ -4,7 +4,7 @@ import Header from "./components/Header"
 import Home from "./pages/Home"
 import LandingPage from "./pages/LandingPage"
 import WatchHistory from "./pages/WatchHistory"
-
+import '../src/App.css'
 
 function App() {
 

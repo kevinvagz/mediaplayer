@@ -8,7 +8,7 @@ import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
 
 
-function Add() {
+function Add({ setUploadVideoStatus }) {
 
 
     const [show, setShow] = useState(false);
@@ -46,6 +46,7 @@ function Add() {
         console.log('Upload Result:', result)
 
         if (result.status === 201) {
+            setUploadVideoStatus(result)
             toast.success("Successfully Uploaded")
             handleClose();
         }
@@ -59,10 +60,10 @@ function Add() {
         <>
             <div className='d-flex align-items-center'>
 
-                <button className='btn' onClick={handleShow}
+                <button className='btn btn-upload' onClick={handleShow}
 
-                    style={{ backgroundColor: '#a4a4c2a8', border: 'none' }} >
-                    <h5 className='textStyle'>UPLOAD NEW VIDEO</h5>
+                     >
+                    <h6 className='textStyle'>UPLOAD NEW VIDEO</h6>
                     <i className="fa-solid fa-cloud-arrow-up textStyle fs-5"></i>
                 </button>
            
