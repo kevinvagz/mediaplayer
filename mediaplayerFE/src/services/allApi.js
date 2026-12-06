@@ -27,6 +27,16 @@ export const addToHistory = async (data) => {
      return await commonApi('POST', `${serverUrl}/history`, data)
 }
 
+// get history
+export const getHistory = async ()=>{
+    
+  return await commonApi('GET', `${serverUrl}/history`,"")
+}
+
+export const removeVideoFromHistory = async (id) => {
+
+    return await commonApi('DELETE', `${serverUrl}/history/${id}`, {})
+}
 
 // Each Fn here accepts user Input as incoming Argument & slap 
 // Request method along with target db address & Pass on to commmonApi as argument

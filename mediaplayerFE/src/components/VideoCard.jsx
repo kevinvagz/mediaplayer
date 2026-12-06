@@ -1,4 +1,5 @@
 
+import { addToHistory } from "../services/allApi";
 import { deleteVideo } from "../services/allApi";
 import { useState } from 'react';
 //
@@ -7,31 +8,36 @@ import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import Card from 'react-bootstrap/Card';
 
-// displayVideo ('item' from view.jsx)= {caption, thumbnailUrl, embededLink, id}
+                  // displayVideo ('item' from view.jsx)= {caption, thumbnailUrl, embededLink, id}
 function VideoCard({ displayVideo, setDeleteVideoStatus }) {
 
     const [show, setShow] = useState(false);
 
     const handleClose = () => setShow(false);
 
-    const handleShow = () => {
+    const handleShow = async () => {
         setShow(true);
         const { caption, embededLink } = displayVideo;
-        const today = new Date();
-        console.log(today)
+                                   // Date & Time Formatting
+        const today = new Date();                                                                console.log(today)
+        
         const year = today.getFullYear();
-        const month = today.getMonth() + 1  ; // month is zero-based, so add 1 to get the correct month number
+        const month = today.getMonth() + 1 ;  // month is zero-based, so add 1 to get the correct month number
         const day = today.getDate();
         console.log(year, month, day)
         const hour = today.getHours();
         const minuntes = String(today.getMinutes()).padStart(2, '0')
-        const timeValue = day + '-' + month + "-" + year + " " + hour + ":" + minuntes
-        console.log(timeValue)
+        
+        const timeValue = day + '-' + month + "-" + year + " " + hour + ":" + minuntes;             console.log(timeValue)
+        
+       
         const history = {
             caption: caption,
             embededLink: embededLink,
             timeStamp: timeValue
         }
+
+        await addToHistory(history)
     };
 
 
@@ -57,7 +63,7 @@ function VideoCard({ displayVideo, setDeleteVideoStatus }) {
                     className="rounded"  //
                     style={{ height: '240px', objectFit: 'cover', cursor: 'pointer' }}  //
 
-                    onClick={handleShow}
+                    onClick= {handleShow}
                 />
 
                 <Card.Body className="px-1 pt-3 pb-0" >
