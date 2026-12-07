@@ -82,7 +82,7 @@ function WatchHistory() {
                         (
                             <tbody>
                                 <tr>
-                                    <td colSpan={5} className='text-center'>
+                                    <td colSpan={5} className='text-center text-danger fs-5 fw-semibold py-5'>
                                         No History Found
                                     </td>
                                 </tr>

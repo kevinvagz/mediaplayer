@@ -86,14 +86,14 @@ function Add({ setUploadVideoStatus }) {
                     <Form className='border border-secondary p-3 rounded' >
 
                         <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                            <Form.Control type="email" placeholder="VIDEO TITLE"
+                            <Form.Control type="email" placeholder="VIDEO TITLE" autoFocus
                                 onChange={(e) => setVideoDetails({ ...videoDetails, caption: e.target.value })}
                             />
 
                         </Form.Group>
 
                         <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                            <Form.Control type="email" placeholder="VIDEO THUMBNAIL"
+                            <Form.Control type="email" placeholder="VIDEO THUMBNAIL" 
                                 onChange={(e) => setVideoDetails({ ...videoDetails, thumbnailUrl: e.target.value })}
                             />
 

@@ -1,20 +1,81 @@
 import { useState } from 'react';
+import { useEffect } from 'react';
+import { addCategory, getAllCategories } from '../services/allApi';
+import { deleteCategory } from '../services/allApi';
+//
+import { toast } from 'react-toastify';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
 
+
 function Category() {
-    const [show, setShow] = useState(false);
-    const handleClose = () => setShow(false);
-    const handleShow = () => setShow(true);
+
+    const [show, setShow] = useState(false);                // Set - Open , Close Modal
+    const [CategoryName, setCategoryName] = useState("")    // Set Category Name
+
+    const [categories, setCategories] = useState([]);
+
+    const handleClose = () => {                             // Close Modal
+        setShow(false)
+        setCategoryName("")
+    }
+
+    const handleShow = () => setShow(true);                 // Open Modal         
+
+    const handleAddCategory = async () => {                 // Write to DB
+
+        if (!CategoryName) {
+            toast.warning("Please fill the category name")
+        }
+        else {
+            const body = {
+                categoryName: CategoryName,
+                allVideos: []
+            }
+            const response = await addCategory(body);
+            console.log("categroy response"); console.log(response)
+
+            if (response.status === 201) {
+                toast.success(`${CategoryName} successfully saved`)
+            }
+            handleClose()
+            getCategories()
+        }
+    }
+
+    const getCategories = async () => {                       // Read from DB - get & set category
+        const response = await getAllCategories()
+        console.log("Categories"); console.log(response);
+
+        const { data } = response;
+        setCategories(data)
+    }
+
+    const deleteCategoryFn = async (id) => {                 // Delete from DB
+       if (!window.confirm("Are you sure you want to delete this category?")) return;
+        
+       const response = await deleteCategory(id)
+       getCategories()
+                                                                                                                           console.log("Delete Category Response"); console.log(response)
+    }
+
+    useEffect(() => {
+        getCategories()
+    }, [] )
+
 
 
     return (
         <>
-            <div>
-                <button className='btn btn-warning' onClick={handleShow}>
-                    ADD NEW CATEGORY
-                </button>
+
+            <div className='justify-content-center d-flex'>
+                <div>
+                    <button className='btn btn-warning px-1'
+                        onClick={handleShow}>
+                        ADD NEW CATEGORY
+                    </button>
+                </div>
             </div>
 
             <Modal
@@ -30,11 +91,15 @@ function Category() {
                 </Modal.Header>
 
                 <Modal.Body>
-
                     <Form className='border border-secondary p-3 rounded' >
 
                         <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                            <Form.Control type="email" placeholder="CATEGORY NAME" />
+                            
+                            <Form.Control type="email" placeholder="CATEGORY NAME" autoFocus 
+                                // value={CategoryName}
+                                onChange={(e) => setCategoryName(e.target.value)}
+                                
+                                />
                         </Form.Group>
 
                     </Form>
@@ -42,15 +107,39 @@ function Category() {
 
                 <Modal.Footer>
                     <Button variant="secondary" onClick={handleClose}>
-                        Canel
+                        Cancel
                     </Button>
-                    <Button variant="primary">Add Category</Button>
+                    <Button
+                        onClick={handleAddCategory}
+                        variant="primary">Add Category</Button>
                 </Modal.Footer>
             </Modal>
 
 
+            {
+                categories?.map(
+
+                    (item) =>
+                    (
+                        <div className='border border-secondary rounded p-3 m-5'>
+                            <div key={item.id} className='d-flex justify-content-between align-items-center'>
+
+                                <h6>{item.categoryName}</h6>
+                                <button className='btn btn-danger'
+                                    onClick={() => deleteCategoryFn(item.id)}
+                                >
+                                    <i className="fa-solid fa-trash"></i>
+                                </button>
+
+                            </div>
+                        </div>
+                    )
+
+                )
+            }
+
         </>
     )
-}
 
-export default Category
+}
+export default Category 

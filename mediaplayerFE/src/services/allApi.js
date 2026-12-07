@@ -9,12 +9,14 @@ export const uploadVideo = async(reqBody)=>{
           //Arguments : httpMethod (post), url (${serverUrl}/videos), reqBody
 }
 
+// api call for get all videos
 export const getAllVideos = async()=>{
 
     return await commonApi('GET',`${serverUrl}/videos`, "") 
           //Arguments : httpMethod (get), url (${serverUrl}/videos)
 }
 
+// api call for delete video
 export const deleteVideo = async(id)=>{
 
     return await commonApi('DELETE',`${serverUrl}/videos/${id}`, {}) 
@@ -33,10 +35,30 @@ export const getHistory = async ()=>{
   return await commonApi('GET', `${serverUrl}/history`,"")
 }
 
+// remove video from history
 export const removeVideoFromHistory = async (id) => {
 
     return await commonApi('DELETE', `${serverUrl}/history/${id}`, {})
 }
+
+// add category
+export const addCategory = async (data)=>{
+
+  return await commonApi('POST',`${serverUrl}/categories`,data)
+}
+
+// get all categories
+export const getAllCategories = async ()=>{
+
+  return await commonApi('GET',`${serverUrl}/categories`,"")
+}
+
+// delete category
+export const deleteCategory = async (id) => {
+
+    return await commonApi('DELETE', `${serverUrl}/categories/${id}`, {})
+}
+
 
 // Each Fn here accepts user Input as incoming Argument & slap 
 // Request method along with target db address & Pass on to commmonApi as argument
