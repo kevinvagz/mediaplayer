@@ -59,6 +59,11 @@ export const deleteCategory = async (id) => {
     return await commonApi('DELETE', `${serverUrl}/categories/${id}`, {})
 }
 
+// get video details by id
+export const getVideoDetailsById = async (id)=>{
+  
+  return await commonApi('GET', `${serverUrl}/videos/${id}`,'')
+}
 
 // Each Fn here accepts user Input as incoming Argument & slap 
 // Request method along with target db address & Pass on to commmonApi as argument
