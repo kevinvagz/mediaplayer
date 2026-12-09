@@ -64,7 +64,17 @@ function Category() {
         getCategories()
     }, [] )
 
-
+    const dragOver = (e) => {
+        e.preventDefault();
+        console.log("Inside dragOver")
+    }
+    
+    const videoDropped = async(e,id) => {          console.log(`dopped inside category with ID ${id}`)
+   
+    const vId = e.dataTransfer.getData('videoId');
+                                                   console.log(`Video with id ${vId} is dropped in Category with Id ${id}`)
+    const result = await getVideoDetailsById(vId)
+    }
 
     return (
         <>
@@ -121,7 +131,11 @@ function Category() {
 
                     (item) =>
                     (
-                        <div className='border border-secondary rounded p-3 m-5'>
+                        <div className='border border-secondary rounded p-3 m-5'
+                            droppable
+                            onDragOver={(e) => dragOver(e)}             // Drag Over event
+                            onDrop={(e) => videoDropped(e, item.id)}    // Dropped item ID & e
+                        >
                             <div key={item.id} className='d-flex justify-content-between align-items-center'>
 
                                 <h6>{item.categoryName}</h6>
