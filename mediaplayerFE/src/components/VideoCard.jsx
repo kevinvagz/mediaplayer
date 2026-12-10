@@ -54,9 +54,11 @@ function VideoCard({ displayVideo, setDeleteVideoStatus }) {
     }
 
     const dragStarted = (e, id) => {
-  console.log(`video with ${id} started dragging`)
-  e.dataTransfer.setData("videoId", id)
+                                                 console.log(`video with ${id} started dragging`)
+        e.dataTransfer.setData("videoId", id)
 }
+
+
 
     return (
         <>
@@ -70,8 +72,9 @@ function VideoCard({ displayVideo, setDeleteVideoStatus }) {
 
                     onClick= {handleShow}
                     
-                    onDragStart={(e) => dragStarted(e, displayVideo.id)}
                     draggable
+                    onDragStart={(e) => dragStarted(e, displayVideo.id)}
+                    
                 />
 
                 <Card.Body className="px-1 pt-3 pb-0" >

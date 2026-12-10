@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useEffect } from 'react';
+import { getVideoDetailsById } from '../services/allApi';
 import { addCategory, getAllCategories } from '../services/allApi';
 import { deleteCategory } from '../services/allApi';
 //
@@ -7,6 +8,7 @@ import { toast } from 'react-toastify';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
+
 
 
 function Category() {
@@ -69,11 +71,14 @@ function Category() {
         console.log("Inside dragOver")
     }
     
-    const videoDropped = async(e,id) => {          console.log(`dopped inside category with ID ${id}`)
+    const videoDropped = async(e,id) => {          
    
     const vId = e.dataTransfer.getData('videoId');
                                                    console.log(`Video with id ${vId} is dropped in Category with Id ${id}`)
     const result = await getVideoDetailsById(vId)
+                                                      console.log("Video Details"); console.log(result)
+    
+    const { data } = result;
     }
 
     return (
@@ -132,9 +137,9 @@ function Category() {
                     (item) =>
                     (
                         <div className='border border-secondary rounded p-3 m-5'
-                            droppable
+                            
                             onDragOver={(e) => dragOver(e)}             // Drag Over event
-                            onDrop={(e) => videoDropped(e, item.id)}    // Dropped item ID & e
+                            onDrop={(e) => videoDropped(e, item.id)}    // Dropped category ID & dropped video ID
                         >
                             <div key={item.id} className='d-flex justify-content-between align-items-center'>
 
