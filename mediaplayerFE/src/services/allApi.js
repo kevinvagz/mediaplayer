@@ -65,6 +65,21 @@ export const getVideoDetailsById = async (id)=>{
   return await commonApi('GET', `${serverUrl}/videos/${id}`,'')
 }
 
+// update category
+export const updateCategory = async (id, data)=>{
+  
+  return await commonApi('PUT',`${serverUrl}/categories/${id}`,data)
+}
+
+
+
+
+
+
+
+
+
+
 // Each Fn here accepts user Input as incoming Argument & slap 
 // Request method along with target db address & Pass on to commmonApi as argument
 

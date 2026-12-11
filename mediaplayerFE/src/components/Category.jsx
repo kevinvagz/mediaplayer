@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useEffect } from 'react';
-import { getVideoDetailsById } from '../services/allApi';
+import { getVideoDetailsById, updateCategory } from '../services/allApi';
 import { addCategory, getAllCategories } from '../services/allApi';
 import { deleteCategory } from '../services/allApi';
 //
@@ -72,14 +72,24 @@ function Category() {
     }
     
     const videoDropped = async(e,id) => {          
-   
-    const vId = e.dataTransfer.getData('videoId');
+                                                   // Extract videoId from dataTransfer object
+    const vId = e.dataTransfer.getData('videoId');        
                                                    console.log(`Video with id ${vId} is dropped in Category with Id ${id}`)
+                                                   // Fetch video details from DB using id
     const result = await getVideoDetailsById(vId)
-                                                      console.log("Video Details"); console.log(result)
+                                                   // Destructure response          
+    const { data } = result;                           console.log("Video Details : "); console.log(data)
     
-    const { data } = result;
+                                                   // Acess category details fetched in state
+                                                   // & copy to new variable selectCategory
+    let targetCategory = categories?.find((item) => item.id === id)  
+                                                   // Append newly added data to existing data
+    targetCategory?.allVideos.push(data)
+                                                       console.log("updated Category : "); console.log(targetCategory); 
+    const appendDatatoDB = await updateCategory (id,targetCategory)
+
     }
+
 
     return (
         <>
@@ -151,6 +161,11 @@ function Category() {
                                 </button>
 
                             </div>
+
+
+
+
+
                         </div>
                     )
 

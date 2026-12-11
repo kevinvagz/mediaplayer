@@ -24,7 +24,8 @@ function View({ uploadVideoStatus }) {
   return (
     <>
       <Row className='g-4' >
-        {
+        {   
+                           // item = object containing all 3 field detail of a video
           allVideos?.map((item => (
             <Col sm={12} md={6} lg={4} xl={3}>
               <VideoCard displayVideo= {item}

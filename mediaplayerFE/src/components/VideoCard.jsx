@@ -8,7 +8,7 @@ import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import Card from 'react-bootstrap/Card';
 
-                  // displayVideo ('item' from view.jsx)= {caption, thumbnailUrl, embededLink, id}
+                  // displayVideo = 'item' prop from view.jsx => {caption, thumbnailUrl, embededLink, id}
 function VideoCard({ displayVideo, setDeleteVideoStatus }) {
 
     const [show, setShow] = useState(false);
